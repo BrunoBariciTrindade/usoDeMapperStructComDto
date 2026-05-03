@@ -1,6 +1,7 @@
 package org.mapstruct.mapstruct.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import org.mapstruct.mapstruct.entity.Endereco;
 import org.mapstruct.mapstruct.entity.PedidoEntity;
 
@@ -16,6 +17,7 @@ public class UsuarioEntity {
 
     private String nomeCliente;
     @Column(unique = true)
+    @Email
     private String email;
     private String senha;
     private LocalDateTime dataCriacao;

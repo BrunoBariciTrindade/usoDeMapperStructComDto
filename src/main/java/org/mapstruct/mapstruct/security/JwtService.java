@@ -1,14 +1,14 @@
 package org.mapstruct.mapstruct.security;
-
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
-
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Component;
 import java.security.Key;
 import java.util.Date;
+
+
 
 @Component
 public class JwtService {
@@ -25,10 +25,11 @@ public class JwtService {
                 .compact();
     }
     public String extrairEmail(String token) {
+
         return JWT.require(Algorithm.HMAC256(SECRET))
                 .build()
                 .verify(token)
-                .getSubject(); // O subject geralmente guarda o e-mail
+                .getSubject();
     }
     public boolean tokenValido(String token){
         try {
